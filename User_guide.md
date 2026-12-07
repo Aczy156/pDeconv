@@ -1,6 +1,6 @@
 # pDeconv User Manual
 
-[Project Homepage](README.md) · [中文使用手册](User_guide_chinese.md) · [Download Linux Release (`pDeconv_v0.1`)](https://github.com/Aczy156/pDeconv/releases/download/pDeconv_v0.1/pDeconv_v0.1-linux-x86_64.tar.gz)
+[Project Homepage](README.md) · [中文使用手册](User_guide_chinese.md) · [Download Linux Release (`pDeconv_v1.0.0`)](https://github.com/Aczy156/pDeconv/releases/download/pDeconv_v1.0.0/pDeconv_v1.0.0-linux-x86_64.tar.gz)
 
 **Contents:** [1. System Requirements](#1-system-requirements) · [2. Installation](#2-installation) · [3. Verification with Bundled Example](#3-verification-with-bundled-example) · [4. Usage](#4-usage) · [5. Output Specification](#5-output-specification) · [6. Parameters and Environment Variables](#6-parameters-and-environment-variables) · [7. Troubleshooting and FAQ](#7-troubleshooting-and-faq)
 
@@ -21,7 +21,7 @@
 Download and extract the release archive, then run the setup script for either GPU or CPU deployment:
 
 ```bash
-tar -xzf pDeconv_v0.1-linux-x86_64.tar.gz
+tar -xzf pDeconv_v1.0.0-linux-x86_64.tar.gz
 cd pDeconv
 bash setup.sh gpu   # or: bash setup.sh cpu
 ```

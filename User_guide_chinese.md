@@ -1,6 +1,6 @@
 # pDeconv 中文使用手册
 
-[项目主页](README.md) · [English User Manual](User_guide.md) · [下载 Linux 推理包（`pDeconv_v0.1`）](https://github.com/Aczy156/pDeconv/releases/download/pDeconv_v0.1/pDeconv_v0.1-linux-x86_64.tar.gz)
+[项目主页](README.md) · [English User Manual](User_guide.md) · [下载 Linux 推理包（`pDeconv_v1.0.0`）](https://github.com/Aczy156/pDeconv/releases/download/pDeconv_v1.0.0/pDeconv_v1.0.0-linux-x86_64.tar.gz)
 
 **目录：** [1. 系统环境要求](#1-系统环境要求) · [2. 安装部署](#2-安装部署) · [3. 示例数据验证](#3-示例数据验证) · [4. 运行自己的数据](#4-运行自己的数据) · [5. 输出格式说明](#5-输出格式说明) · [6. 常用参数与环境变量](#6-常用参数与环境变量) · [7. 常见问题](#7-常见问题)
 
@@ -18,10 +18,10 @@
 
 ## 2. 安装部署
 
-从 [Releases](https://github.com/Aczy156/pDeconv/releases/tag/pDeconv_v0.1) 下载 Linux 推理包并解压，根据硬件选择 GPU 或 CPU 模式安装：
+从 [Releases](https://github.com/Aczy156/pDeconv/releases/tag/pDeconv_v1.0.0) 下载 Linux 推理包并解压，根据硬件选择 GPU 或 CPU 模式安装：
 
 ```bash
-tar -xzf pDeconv_v0.1-linux-x86_64.tar.gz
+tar -xzf pDeconv_v1.0.0-linux-x86_64.tar.gz
 cd pDeconv
 bash setup.sh gpu   # 若仅使用 CPU，改为：bash setup.sh cpu
 ```

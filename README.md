@@ -4,10 +4,10 @@
 
 [![Release](https://img.shields.io/github/v/release/Aczy156/pDeconv?include_prereleases&label=Release)](https://github.com/Aczy156/pDeconv/releases)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Linux%20x86--64-lightgrey.svg)](https://github.com/Aczy156/pDeconv/releases/tag/pDeconv_v0.1)
+[![Platform](https://img.shields.io/badge/Platform-Linux%20x86--64-lightgrey.svg)](https://github.com/Aczy156/pDeconv/releases/tag/pDeconv_v1.0.0)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB.svg)](User_guide.md#1-system-requirements)
 
-[English User Manual](User_guide.md) · [中文使用手册](User_guide_chinese.md) · [Linux Release (`pDeconv_v0.1`)](https://github.com/Aczy156/pDeconv/releases/tag/pDeconv_v0.1) · [Report an Issue](https://github.com/Aczy156/pDeconv/issues)
+[English User Manual](User_guide.md) · [中文使用手册](User_guide_chinese.md) · [Linux Release (`pDeconv_v1.0.0`)](https://github.com/Aczy156/pDeconv/releases/tag/pDeconv_v1.0.0) · [Report an Issue](https://github.com/Aczy156/pDeconv/issues)
 
 ---
 
@@ -44,10 +44,10 @@ Using a Perceiver-inspired latent bottleneck architecture trained on local MS1/M
 
 ### Installation and Verification
 
-Download the Linux release package from the [Releases](https://github.com/Aczy156/pDeconv/releases/tag/pDeconv_v0.1) page:
+Download the Linux release package from the [Releases](https://github.com/Aczy156/pDeconv/releases/tag/pDeconv_v1.0.0) page:
 
 ```bash
-tar -xzf pDeconv_v0.1-linux-x86_64.tar.gz
+tar -xzf pDeconv_v1.0.0-linux-x86_64.tar.gz
 cd pDeconv
 bash setup.sh gpu   # or: bash setup.sh cpu
 ```
@@ -67,7 +67,7 @@ CUDA_VISIBLE_DEVICES=0 bash run_pseudo.sh gpu /path/to/sample.raw
 
 For full installation options, parameter tuning, output schemas, and troubleshooting, see the [English User Manual](User_guide.md) or [中文使用手册](User_guide_chinese.md).
 
-## Release Package Contents (`pDeconv_v0.1`)
+## Release Package Contents (`pDeconv_v1.0.0`)
 
 | Component | Description |
 | --- | --- |
@@ -87,7 +87,7 @@ During installation, `setup.sh` downloads the [Thermo Fisher RawFileReader](http
 
 If you use pDeconv in your research, please cite:
 
-> Chen, R.; Chi, H. pDeconv: A Pretrained Relation Model for Compact Pseudo-MS/MS Construction and Modification Discovery in DIA Data. *Manuscript in preparation* (2026). Software release `pDeconv_v0.1`: https://github.com/Aczy156/pDeconv/releases/tag/pDeconv_v0.1
+> Chen, R.; Chi, H. pDeconv: A Pretrained Relation Model for Compact Pseudo-MS/MS Construction and Modification Discovery in DIA Data. *Manuscript in preparation* (2026). Software release `pDeconv_v1.0.0`: https://github.com/Aczy156/pDeconv/releases/tag/pDeconv_v1.0.0
 
 ```bibtex
 @article{chen2026pdeconv,
