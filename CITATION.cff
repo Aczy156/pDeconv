@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use pDeconv, please cite the software using these metadata."
+title: "pDeconv"
+type: software
+authors:
+  - family-names: Chen
+    given-names: Ranfei
+  - family-names: Chi
+    given-names: Hao
+contact:
+  - family-names: Chi
+    given-names: Hao
+    email: chihao@ict.ac.cn
+license: Apache-2.0
