@@ -12,3 +12,6 @@ contact:
     given-names: Hao
     email: chihao@ict.ac.cn
 license: Apache-2.0
+version: "0.1"
+repository-code: "https://github.com/Aczy156/pDeconv"
+url: "https://github.com/Aczy156/pDeconv/releases/tag/pDeconv_v0.1"

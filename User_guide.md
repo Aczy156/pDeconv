@@ -1,44 +1,77 @@
-# pDeconv user guide
+# Run pDeconv on a Thermo DIA acquisition
 
-[中文使用说明](#中文使用说明)
+[Download the Linux package](https://github.com/Aczy156/pDeconv/releases/download/pDeconv_v0.1/pDeconv_v0.1-linux-x86_64.tar.gz) · [中文手册](User_guide.zh-CN.md) · [Project homepage](README.md)
 
-## Install on Linux
+## Install
 
-Use a Linux x86-64 machine with Python 3.12, the venv module, Bash, and util-linux (taskset and prlimit). GPU mode also needs an NVIDIA driver compatible with the CUDA 12.1 PyTorch build. Unpack the inference archive, change into the pDeconv directory, and run one installation command. Choose the GPU build if you intend to use both CPU and GPU.
+Use Linux x86-64 with Python 3.12, venv, Bash, and util-linux (`taskset` and `prlimit`). For NVIDIA GPUs, use a driver compatible with the CUDA 12.1 PyTorch build. The GPU installation also supports CPU export.
 
 ```bash
+tar -xzf pDeconv_v0.1-linux-x86_64.tar.gz
+cd pDeconv
 bash setup.sh cpu
-# On a CUDA workstation, use this instead
-bash setup.sh gpu
 ```
 
-Setup creates a local Python environment and downloads the pinned [Thermo RawFileReader](https://github.com/thermofisherlsms/RawFileReader) and [.NET runtime](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) from their publishers. Read the reader's license before use. Setup requires internet access. Subsequent exports use the installed files locally.
+For GPU support, use `bash setup.sh gpu` for the last command. To select a particular Python 3.12 interpreter, set `PYTHON=/path/to/python3.12` before that command. Setup creates a local virtual environment and downloads the Thermo RAW reader and .NET runtime from their publishers. Subsequent runs use local files. [Thermo RawFileReader and license](https://github.com/thermofisherlsms/RawFileReader) · [.NET runtime](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
 
-## Export a complete acquisition
+## Check the bundled example
 
 ```bash
-bash run_pseudo.sh cpu /data/sample.raw
-CUDA_VISIBLE_DEVICES=0 bash run_pseudo.sh gpu /data/sample.raw
-CUDA_VISIBLE_DEVICES=0,1 bash run_precursor.sh gpu /data/sample.raw
+bash run_pseudo.sh cpu
+bash run_precursor.sh cpu
 ```
 
-Choose one of these commands for the desired output. Omitting the RAW path runs the included yeast example.
+Both commands process the complete KO54 yeast acquisition (28,079 Events). With the packaged defaults, the CPU checks produced **549 MGF spectra** and **549 precursor rows**. A separate single-RTX 3090 MGF export produced **553 spectra**. These are export counts. Search the MGF to identify peptides. [Yeast data and provenance](https://www.ebi.ac.uk/pride/archive/projects/PXD046386)
 
-| Command | Output beside the RAW | Contents |
+## Run your data
+
+Choose the export you need. Files are written beside the RAW.
+
+| Task | Example | Output |
 | --- | --- | --- |
-| run_pseudo.sh | sample-pDeconv.mgf | One MS/MS spectrum per exported precursor hypothesis, with precursor m/z, charge, retention time, and fragment peaks |
-| run_precursor.sh | sample-pDeconv-precursors.tsv | Predicted precursor m/z, charge and retention time for downstream matching |
+| CPU pseudo-MS/MS | `bash run_pseudo.sh cpu /data/sample.raw` | `/data/sample-pDeconv.mgf` |
+| Single-GPU pseudo-MS/MS | `CUDA_VISIBLE_DEVICES=0 bash run_pseudo.sh gpu /data/sample.raw` | `/data/sample-pDeconv.mgf` |
+| Two-GPU precursor export | `CUDA_VISIBLE_DEVICES=0,1 bash run_precursor.sh gpu /data/sample.raw` | `/data/sample-pDeconv-precursors.tsv` |
 
-The table contains model predictions. Peptide identification requires a downstream search. GPU mode defaults to one GPU. A comma-separated CUDA_VISIBLE_DEVICES list enables multiple cards. To change the precursor score threshold, set PDECONV_MONO_THRESHOLD (default 0.3796). Lowering it admits more precursor candidates.
+Quote paths that contain spaces. Both launchers accept `cpu` and `gpu`. GPU mode uses one card by default.
 
-Intermediate files go under .pdeconv-work beside the RAW. Choose another disk with PDECONV_WORK_DIR. For a repeat run, supply a fresh work directory and set PDECONV_MGF_OUT or PDECONV_TABLE_OUT to a new filename. Keep the full acquisition and enough scratch space to hold intermediate events and predictions.
+### Read an MGF spectrum
+
+Each spectrum carries its precursor m/z (`PEPMASS`), charge, retention time in seconds and scan number. The numeric pairs that follow are fragment m/z and intensity. Here are the header and first three peaks of the demo spectrum shown on the homepage.
+
+```text
+BEGIN IONS
+TITLE=02052023_Yeast_KO_3Th_2p5ms_KO54_rep01.18512.18512.1.dta
+PEPMASS=789.356201
+CHARGE=3+
+RTINSECONDS=91.1027
+SCANS=18512
+212.103577 699.4619
+216.097336 1510.0137
+283.139526 1018.5135
+```
+
+### Read the precursor table
+
+Each row gives a predicted precursor's `precursor_mz`, `charge`, and `rt_sec`. Other fields include MS1 peak height, the model score, the number of supporting scans, and the first and last detection times. In the CPU demo the first row is m/z **789.3562012**, charge **3**, at **91.10266794 s**, supported by **5 scans**.
+
+## Adjust an export
+
+| Setting | Use |
+| --- | --- |
+| `PDECONV_MONO_THRESHOLD` | Precursor score threshold. The default is 0.3796. A lower threshold admits more candidates. |
+| `PDECONV_WORK_DIR` | Fresh directory for intermediate Events and predictions. The default is under `.pdeconv-work` beside the RAW. |
+| `PDECONV_MGF_OUT` / `PDECONV_TABLE_OUT` | New destination for the final MGF or precursor table. The parent directory must exist. |
+
+For example, to try a different threshold on the same acquisition while keeping the original output:
+
+```bash
+PDECONV_MONO_THRESHOLD=0.46 PDECONV_WORK_DIR=/scratch/sample-046 \
+PDECONV_MGF_OUT=/data/sample-046.mgf bash run_pseudo.sh cpu /data/sample.raw
+```
+
+If a run reports that a path exists, select a fresh work directory **and** output filename. For GPU detection issues, check `nvidia-smi` and run `.venv/bin/python -c 'import torch; print(torch.cuda.device_count())'` from the package directory. [Report an issue](https://github.com/Aczy156/pDeconv/issues/new)
 
 ## 中文使用说明
 
-在 Linux x86-64 上准备 Python 3.12、venv、Bash 和 util-linux。解压推理包后，在包内执行 `bash setup.sh cpu` 或 `bash setup.sh gpu`。GPU 模式需要兼容 CUDA 12.1 的 NVIDIA 驱动。安装脚本从原发布方直连获取 Thermo RAW 读取器和 .NET 运行时，安装完成后可离线推理。
-
-- 导出伪谱图：`bash run_pseudo.sh cpu /data/sample.raw`，得到 RAW 同目录的 `sample-pDeconv.mgf`。
-- 导出母离子：`bash run_precursor.sh gpu /data/sample.raw`，得到 `sample-pDeconv-precursors.tsv`。表中为预测母离子，可用 m/z、电荷和保留时间与其他报告匹配。
-- 省略 RAW 路径可运行包内完整酵母示例。单卡默认为第 0 张，多卡可在命令前加 `CUDA_VISIBLE_DEVICES=0,1`。
-- 母离子阈值通过 `PDECONV_MONO_THRESHOLD` 设置，默认 0.3796。阈值调低会接纳更多母离子候选。
-- 中间文件默认写入 RAW 旁的 `.pdeconv-work`。换盘可设 `PDECONV_WORK_DIR`。重复运行时应指定新的工作目录和输出文件名，分别使用 `PDECONV_MGF_OUT` 或 `PDECONV_TABLE_OUT`。
+[打开完整中文手册](User_guide.zh-CN.md)
