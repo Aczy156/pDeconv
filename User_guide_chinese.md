@@ -1,6 +1,6 @@
 # pDeconv 使用手册
 
-[下载 Linux 推理包](https://github.com/Aczy156/pDeconv/releases/download/pDeconv_v0.1/pDeconv_v0.1-linux-x86_64.tar.gz) · [English manual](User_guide.md) · [中文主页](README.zh-CN.md)
+[下载 Linux 推理包](https://github.com/Aczy156/pDeconv/releases/download/pDeconv_v0.1/pDeconv_v0.1-linux-x86_64.tar.gz) · [English manual](User_guide.md) · [项目主页](README.md)
 
 [安装](#安装) · [酵母示例](#用完整示例检查安装) · [处理自己的 RAW](#处理自己的-raw) · [输出格式](#输出格式) · [导出参数](#调整导出设置) · [常见问题](#常见问题)
 

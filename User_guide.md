@@ -1,6 +1,6 @@
 # pDeconv user manual
 
-[Download the Linux package](https://github.com/Aczy156/pDeconv/releases/download/pDeconv_v0.1/pDeconv_v0.1-linux-x86_64.tar.gz) · [中文手册](User_guide.zh-CN.md) · [Project homepage](README.md)
+[Download the Linux package](https://github.com/Aczy156/pDeconv/releases/download/pDeconv_v0.1/pDeconv_v0.1-linux-x86_64.tar.gz) · [中文手册](User_guide_chinese.md) · [Project homepage](README.md)
 
 [Installation](#install) · [Yeast example](#check-the-bundled-example) · [Run your data](#run-your-data) · [Output formats](#output-formats) · [Parameters](#adjust-an-export) · [FAQ](#faq)
 
@@ -112,4 +112,4 @@ For help, include the command, CPU/GPU mode and the last lines of the error log 
 
 ## 中文使用说明
 
-[打开完整中文手册](User_guide.zh-CN.md)
+[打开完整中文手册](User_guide_chinese.md)
