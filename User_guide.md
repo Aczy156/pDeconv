@@ -1,6 +1,8 @@
-# Run pDeconv on a Thermo DIA acquisition
+# pDeconv user manual
 
 [Download the Linux package](https://github.com/Aczy156/pDeconv/releases/download/pDeconv_v0.1/pDeconv_v0.1-linux-x86_64.tar.gz) · [中文手册](User_guide.zh-CN.md) · [Project homepage](README.md)
+
+[Installation](#install) · [Yeast example](#check-the-bundled-example) · [Run your data](#run-your-data) · [Output formats](#output-formats) · [Parameters](#adjust-an-export) · [FAQ](#faq)
 
 ## Install
 
@@ -23,21 +25,39 @@ bash run_precursor.sh cpu
 
 Both commands process the complete KO54 yeast acquisition (28,079 Events). With the packaged defaults, the CPU checks produced **549 MGF spectra** and **549 precursor rows**. A separate single-RTX 3090 MGF export produced **553 spectra**. These are export counts. Search the MGF to identify peptides. [Yeast data and provenance](https://www.ebi.ac.uk/pride/archive/projects/PXD046386)
 
+The MGF and TSV are written beside the RAW in `examples/`. To count the exported records on Linux:
+
+```bash
+demo=examples/02052023_Yeast_KO_3Th_2p5ms_KO54_rep01
+grep -c '^BEGIN IONS' "${demo}-pDeconv.mgf"
+awk 'END {print NR-1}' "${demo}-pDeconv-precursors.tsv"
+```
+
 ## Run your data
 
-Choose the export you need. Files are written beside the RAW.
+Run the following commands from the unpacked `pDeconv/` directory. Replace `/data/sample.raw` with your Thermo DIA RAW path. Quote paths containing spaces.
 
-| Task | Example | Output |
-| --- | --- | --- |
-| CPU pseudo-MS/MS | `bash run_pseudo.sh cpu /data/sample.raw` | `/data/sample-pDeconv.mgf` |
-| Single-GPU pseudo-MS/MS | `CUDA_VISIBLE_DEVICES=0 bash run_pseudo.sh gpu /data/sample.raw` | `/data/sample-pDeconv.mgf` |
-| Two-GPU precursor export | `CUDA_VISIBLE_DEVICES=0,1 bash run_precursor.sh gpu /data/sample.raw` | `/data/sample-pDeconv-precursors.tsv` |
+### Export pseudo-MS/MS spectra
 
-Quote paths that contain spaces. Both launchers accept `cpu` and `gpu`. GPU mode uses one card by default.
+```bash
+bash run_pseudo.sh cpu /data/sample.raw
+```
+
+This writes `/data/sample-pDeconv.mgf` for downstream database searching. To use one NVIDIA GPU, run `CUDA_VISIBLE_DEVICES=0 bash run_pseudo.sh gpu /data/sample.raw` instead.
+
+### Export a precursor table
+
+```bash
+bash run_precursor.sh cpu /data/sample.raw
+```
+
+This writes `/data/sample-pDeconv-precursors.tsv`. The precursor-only workflow merges precursor detections and skips fragment decoding. Both workflows can use multiple GPUs. For example, select two cards with `CUDA_VISIBLE_DEVICES=0,1 bash run_precursor.sh gpu /data/sample.raw`. GPU mode selects card 0 by default.
+
+## Output formats
 
 ### Read an MGF spectrum
 
-Each spectrum carries its precursor m/z (`PEPMASS`), charge, retention time in seconds and scan number. The numeric pairs that follow are fragment m/z and intensity. Here are the header and first three peaks of the demo spectrum shown on the homepage.
+Each spectrum carries its precursor m/z (`PEPMASS`), charge, retention time in seconds and scan number. The numeric pairs that follow are fragment m/z and intensity. The first spectrum in the CPU example begins as follows.
 
 ```text
 BEGIN IONS
@@ -53,7 +73,17 @@ SCANS=18512
 
 ### Read the precursor table
 
-Each row gives a predicted precursor's `precursor_mz`, `charge`, and `rt_sec`. Other fields include MS1 peak height, the model score, the number of supporting scans, and the first and last detection times. In the CPU demo the first row is m/z **789.3562012**, charge **3**, at **91.10266794 s**, supported by **5 scans**.
+Each row describes one predicted precursor after merging detections. The first row of the CPU example has m/z **789.3562012**, charge **3**, and retention time **91.10266794 s**.
+
+| Column | Meaning |
+| --- | --- |
+| `feature_id` | Identifier for the exported precursor. |
+| `precursor_mz`, `charge` | Precursor mass-to-charge ratio and predicted charge state. |
+| `rt_sec` | Retention time of the highest-scoring detection, in seconds. |
+| `ms1_peak_height` | Maximum retained MS1 trace intensity for the precursor. |
+| `model_score` | Precursor model score from 0 to 1. |
+| `evidence_scans`, `source_predictions` | Supporting scan count and number of detections merged into the precursor, respectively. |
+| `first_detection_rt_sec`, `last_detection_rt_sec` | Earliest and latest merged detection times, in seconds. |
 
 ## Adjust an export
 
@@ -70,7 +100,15 @@ PDECONV_MONO_THRESHOLD=0.46 PDECONV_WORK_DIR=/scratch/sample-046 \
 PDECONV_MGF_OUT=/data/sample-046.mgf bash run_pseudo.sh cpu /data/sample.raw
 ```
 
-If a run reports that a path exists, select a fresh work directory **and** output filename. For GPU detection issues, check `nvidia-smi` and run `.venv/bin/python -c 'import torch; print(torch.cuda.device_count())'` from the package directory. [Report an issue](https://github.com/Aczy156/pDeconv/issues/new)
+## FAQ
+
+**Where are my peptide identifications?** pDeconv exports spectra or precursor features. To identify peptide sequences, search the MGF with a DDA search engine such as pFind, MSFragger or Comet.
+
+**How do I rerun the same RAW?** Choose a fresh `PDECONV_WORK_DIR` and a new output name. Use `PDECONV_MGF_OUT` for spectra or `PDECONV_TABLE_OUT` for precursors. The [threshold example](#adjust-an-export) shows both settings for MGF.
+
+**Why does GPU mode see no cards?** From the package directory, run `nvidia-smi` to check the driver, then `.venv/bin/python -c 'import torch; print(torch.cuda.device_count())'` to check how many cards PyTorch sees. GPU export requires `bash setup.sh gpu`.
+
+For help, include the command, CPU/GPU mode and the last lines of the error log in a [GitHub issue](https://github.com/Aczy156/pDeconv/issues/new).
 
 ## 中文使用说明
 

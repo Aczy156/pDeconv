@@ -1,12 +1,12 @@
-![pDeconv。右侧为 CPU 从酵母 KO54 示例中导出的第一张伪谱图。](assets/pdeconv.png)
+# pDeconv
 
-**[下载 pDeconv v0.1 Linux 推理包](https://github.com/Aczy156/pDeconv/releases/download/pDeconv_v0.1/pDeconv_v0.1-linux-x86_64.tar.gz)** · [中文手册](User_guide.zh-CN.md) · [English homepage](README.md) · [English manual](User_guide.md) · [版本说明](https://github.com/Aczy156/pDeconv/releases/tag/pDeconv_v0.1)
+**[中文使用手册](User_guide.zh-CN.md)** · [English user manual](User_guide.md) · [下载 Linux 版 v0.1](https://github.com/Aczy156/pDeconv/releases/download/pDeconv_v0.1/pDeconv_v0.1-linux-x86_64.tar.gz) · [版本说明](https://github.com/Aczy156/pDeconv/releases/tag/pDeconv_v0.1) · [English README](README.md)
 
 **pDeconv 将 Thermo DIA RAW 中混合采集的碎片整理成可直接搜索的伪谱图。** 预训练模型结合相邻的 MS1、MS2 扫描，判断哪些实测碎片属于同一个母离子。一次导出的 MGF 可以交给 pFind、MSFragger、Comet 等 DDA 搜索引擎。如果第一次直接 DIA 搜索没有指定某种修饰，也可以对这份 MGF 进行开放式搜索。
 
 ## 运行酵母示例
 
-Linux 推理包包含 预训练模型权重和一份完整的酵母 RAW。准备好 Python 3.12 后，运行以下命令。
+Linux 推理包包含预训练模型权重和一份完整的酵母 RAW。准备好 Python 3.12 后，运行以下命令。
 
 ```bash
 tar -xzf pDeconv_v0.1-linux-x86_64.tar.gz
@@ -15,14 +15,16 @@ bash setup.sh cpu
 bash run_pseudo.sh cpu
 ```
 
-输出的 MGF 在 `examples/` 里，与 RAW 同目录。CPU 实测导出 **549 张伪谱图**，页首画的就是这份 MGF 中的第一张。
+示例 MGF 写入 `examples/`，CPU 实测导出 **549 张伪谱图**。
 
-| 要从自己的 RAW 中导出什么 | 命令 | 输出文件 |
-| --- | --- | --- |
-| 可送入搜索引擎的伪谱图 | `bash run_pseudo.sh cpu sample.raw` | `sample-pDeconv.mgf` |
-| 带有 m/z、电荷和保留时间的预测母离子 | `bash run_precursor.sh cpu sample.raw` | `sample-pDeconv-precursors.tsv` |
+## 使用文档
 
-使用 NVIDIA GPU 时，运行 `bash setup.sh gpu`，再把导出命令中的 `cpu` 换成 `gpu`。[安装与多卡示例](User_guide.zh-CN.md)
+| 任务 | 手册入口 |
+| --- | --- |
+| 第一次运行 | [安装 CPU 或 GPU 版](User_guide.zh-CN.md#安装) · [核对示例输出](User_guide.zh-CN.md#用完整示例检查安装) |
+| 处理自己的 RAW | [导出伪谱图](User_guide.zh-CN.md#导出伪谱图) · [导出母离子表](User_guide.zh-CN.md#导出母离子表) |
+| 读取结果 | [MGF 谱头与碎片峰](User_guide.zh-CN.md#读取伪谱图) · [TSV 字段与单位](User_guide.zh-CN.md#读取母离子表) |
+| 修改设置或排错 | [导出参数](User_guide.zh-CN.md#调整导出设置) · [常见问题](User_guide.zh-CN.md#常见问题) |
 
 ## 导出的谱峰少了，还能鉴定多少肽段？
 

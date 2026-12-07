@@ -1,6 +1,6 @@
-![pDeconv. The spectrum shown is the first pseudo-MS/MS spectrum exported from the yeast KO54 demo on CPU.](assets/pdeconv.png)
+# pDeconv
 
-**[Download pDeconv v0.1 for Linux](https://github.com/Aczy156/pDeconv/releases/download/pDeconv_v0.1/pDeconv_v0.1-linux-x86_64.tar.gz)** · [English manual](User_guide.md) · [中文主页](README.zh-CN.md) · [中文手册](User_guide.zh-CN.md) · [Release notes](https://github.com/Aczy156/pDeconv/releases/tag/pDeconv_v0.1)
+**[User manual](User_guide.md)** · [中文使用手册](User_guide.zh-CN.md) · [Download v0.1 for Linux](https://github.com/Aczy156/pDeconv/releases/download/pDeconv_v0.1/pDeconv_v0.1-linux-x86_64.tar.gz) · [Release notes](https://github.com/Aczy156/pDeconv/releases/tag/pDeconv_v0.1) · [中文主页](README.zh-CN.md)
 
 **pDeconv turns a Thermo DIA RAW file into searchable MS/MS spectra.** Its pretrained model uses neighboring MS1 and MS2 scans to assign measured fragments to candidate precursors. Export once, then search the same MGF with pFind, MSFragger, Comet, or another DDA search engine. If an initial DIA search omitted a modification, you can revisit the same spectra with an open search.
 
@@ -15,14 +15,16 @@ bash setup.sh cpu
 bash run_pseudo.sh cpu
 ```
 
-The MGF appears beside the RAW in `examples/`. On CPU, the bundled example produced **549 spectra**. The spectrum at the top of this page is the first record in that file.
+The example writes its MGF to `examples/`. On CPU, it produced **549 spectra**.
 
-| To export from your own RAW | Command | Output |
-| --- | --- | --- |
-| Pseudo-MS/MS spectra for database searching | `bash run_pseudo.sh cpu sample.raw` | `sample-pDeconv.mgf` |
-| Predicted precursors with m/z, charge and retention time | `bash run_precursor.sh cpu sample.raw` | `sample-pDeconv-precursors.tsv` |
+## Documentation
 
-For an NVIDIA workstation, use `bash setup.sh gpu` and replace `cpu` with `gpu` in the export command. [Installation and multi-GPU examples](User_guide.md)
+| Task | In the manual |
+| --- | --- |
+| Get started | [Install for CPU or GPU](User_guide.md#install) · [Check the demo output](User_guide.md#check-the-bundled-example) |
+| Process your RAW | [Export pseudo-MS/MS spectra](User_guide.md#export-pseudo-msms-spectra) · [Export a precursor table](User_guide.md#export-a-precursor-table) |
+| Read the results | [MGF headers and fragment peaks](User_guide.md#read-an-mgf-spectrum) · [TSV columns and units](User_guide.md#read-the-precursor-table) |
+| Change settings or troubleshoot | [Export parameters](User_guide.md#adjust-an-export) · [FAQ](User_guide.md#faq) |
 
 ## What do the spectra retain?
 
